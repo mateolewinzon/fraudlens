@@ -8,7 +8,7 @@ Implementa CU-01: recibe una transacción, consulta el historial aprobado del us
 
 | Capa | Tecnología |
 | --- | --- |
-| Frontend | Next.js App Router + React + TypeScript estricto |
+| Frontend | Next.js App Router + React + TypeScript estricto; tipografía IBM Plex Sans e IBM Plex Mono |
 | Backend | Route Handlers en la misma app Next.js, runtime Node.js |
 | Persistencia | MongoDB Atlas en producción; MongoDB 8 en Docker local |
 | Acceso a datos | Mongoose, conexión compartida por proceso |
@@ -51,6 +51,7 @@ fraudlens/
 │   │   │   ├── api/health/        # Endpoint técnico de liveness
 │   │   │   ├── globals.css
 │   │   │   ├── layout.tsx
+│   │   │   ├── demo/page.tsx     # Demostración móvil de solo lectura (QR)
 │   │   │   └── page.tsx          # Espacio de evaluación e historial
 │   │   ├── components/fraudlens/ # Interfaz de evaluación e historial
 │   │   ├── hooks/                # Hooks de React (vacío)
@@ -71,7 +72,7 @@ fraudlens/
 └── package-lock.json
 ```
 
-La pantalla de inicio es un laboratorio para probar `/api/transaction-evaluations` con escenarios precargados, resultado, historial y detalle. `/?modo=demo` muestra una vista previa de funciones próximas con datos ilustrativos, sin llamar a la API. Para presentar sin base de datos ni IA, `/?api=simulada` usa una API simulada en el navegador. El frontend no añade endpoints ni lógica de decisión propia; ver [laboratorio de pruebas](docs/design/frontend-testing-lab.md). Las carpetas reservadas se conservan con `.gitkeep`; no implican decisiones sobre el dominio.
+La pantalla de inicio es un laboratorio para probar `/api/transaction-evaluations` con escenarios precargados, resultado, historial y detalle. `/?modo=demo` muestra una vista previa de funciones próximas con datos ilustrativos, sin llamar a la API. Para presentar sin base de datos ni IA, `/?api=simulada` usa una API simulada en el navegador. `/demo` es una demostración de solo lectura pensada para celular, a la que se llega con el QR de la presentación: muestra transacciones ficticias que llegan en vivo y se aprueban, se envían a revisión o se bloquean, con filtros por nivel y decisión y el detalle de cada una. Reutiliza los datos y reglas de la vista previa y no llama a la API. El frontend no añade endpoints ni lógica de decisión propia; ver [laboratorio de pruebas](docs/design/frontend-testing-lab.md). Las carpetas reservadas se conservan con `.gitkeep`; no implican decisiones sobre el dominio.
 
 ## Variables de entorno
 

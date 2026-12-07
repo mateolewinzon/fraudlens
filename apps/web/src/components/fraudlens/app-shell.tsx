@@ -15,8 +15,8 @@ export default function AppShell({ mode, simulated = false, children }: { mode: 
     <div className="app-shell">
       <aside className="rail">
         <Link className="brand" href={withApi("/")} aria-label="FraudLens, laboratorio">
-          <Image className="brand-full logo-light" src="/brand/logo-completo-modo-claro.png" alt="" width={1471} height={370} priority />
-          <Image className="brand-full logo-dark" src="/brand/logo-completo-modo-oscuro.png" alt="" width={1471} height={370} priority />
+          <Image className="brand-full logo-light" src="/brand/logo-completo-modo-claro.png" alt="" width={1429} height={370} priority />
+          <Image className="brand-full logo-dark" src="/brand/logo-completo-modo-oscuro.png" alt="" width={1429} height={370} priority />
           <Image className="brand-mark" src="/brand/favicon.png" alt="" width={64} height={64} />
         </Link>
         <nav className="mode-nav" aria-label="Modo">
